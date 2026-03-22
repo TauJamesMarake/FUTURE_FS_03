@@ -1,10 +1,5 @@
 <?php
-/**
- * db.php — Secure MySQL Connection via Environment Variables
- * ─────────────────────────────────────────────────────────────
- * Loads credentials from .env (above web root) using phpdotenv.
- * No passwords are hardcoded anywhere in this file.
- *
+/*
  * INSTALL PHPDOTENV (run once in cPanel Terminal):
  *   cd ~/public_html && composer require vlucas/phpdotenv
  *

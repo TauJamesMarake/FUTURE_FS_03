@@ -14,6 +14,7 @@
   margin: auto;
   padding: 0 5%;
   display: flex;
+  justify-content: center;
   gap: 0;
 }
 
@@ -108,6 +109,13 @@
 
 .service-includes li::first-letter {
   /* ✓ */
+}
+
+.point-check {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .service-detail-img {

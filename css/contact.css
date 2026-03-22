@@ -115,6 +115,7 @@
 
 .contact-quick-btns {
   display: flex;
+  justify-content: center;
   gap: 12px;
   margin-top: 8px;
 }
@@ -168,6 +169,7 @@
   background: rgba(8, 8, 8, 0.96);
   border: 1px solid var(--red-dark);
   border-left: 4px solid var(--red);
+  border-radius: 40px 0 40px 0;
   padding: 20px 24px;
   display: flex;
   gap: 14px;

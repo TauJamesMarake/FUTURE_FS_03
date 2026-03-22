@@ -1,14 +1,10 @@
--- ═══════════════════════════════════════════════════════════════
--- schema.sql — MAS Auto MySQL Database Schema (Secure Version)
--- ═══════════════════════════════════════════════════════════════
 -- HOW TO RUN:
 --   cPanel → phpMyAdmin → select your database → SQL tab → paste → Go
 --
 -- Run ONCE on first setup. Safe to re-run (IF NOT EXISTS).
--- ═══════════════════════════════════════════════════════════════
 
 
--- ── Bookings Table ────────────────────────────────────────────
+-- ── Bookings Table 
 CREATE TABLE IF NOT EXISTS bookings (
     id             INT UNSIGNED    NOT NULL AUTO_INCREMENT,
     name           VARCHAR(120)    NOT NULL,
@@ -31,7 +27,7 @@ CREATE INDEX IF NOT EXISTS idx_bookings_date       ON bookings (preferred_date);
 CREATE INDEX IF NOT EXISTS idx_bookings_ip_time    ON bookings (ip_address, created_at); -- For rate limiting query
 
 
--- ── Contact Messages Table ────────────────────────────────────
+-- ── Contact Messages Table
 CREATE TABLE IF NOT EXISTS contact_messages (
     id          INT UNSIGNED    NOT NULL AUTO_INCREMENT,
     name        VARCHAR(120)    NOT NULL,
@@ -49,9 +45,7 @@ CREATE INDEX IF NOT EXISTS idx_messages_read       ON contact_messages (is_read)
 CREATE INDEX IF NOT EXISTS idx_messages_ip_time    ON contact_messages (ip_address, created_at); -- For rate limiting query
 
 
--- ═══════════════════════════════════════════════════════════════
 -- DAILY MANAGEMENT QUERIES (run in phpMyAdmin → SQL tab)
--- ═══════════════════════════════════════════════════════════════
 
 -- All pending bookings, soonest first:
 -- SELECT id, name, phone, vehicle, service, preferred_date, preferred_time FROM bookings WHERE status = 'pending' ORDER BY preferred_date ASC;

@@ -309,9 +309,7 @@ body::before {
   border-color: var(--red);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   SECTION HELPERS
-══════════════════════════════════════════════════════════════ */
+/* SECTION HELPERS */
 .section {
   padding: 100px 5%;
 }
@@ -372,9 +370,7 @@ body::before {
   box-shadow: 0 0 12px var(--red-glow);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   CARDS
-══════════════════════════════════════════════════════════════ */
+/*CARDS */
 .card {
   background: var(--black-card);
   border: 1px solid var(--black-border);
@@ -387,9 +383,7 @@ body::before {
   box-shadow: 0 12px 40px rgba(200, 16, 46, 0.15);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   FLOATING WHATSAPP
-══════════════════════════════════════════════════════════════ */
+/* FLOATING WHATSAPP */
 .fab-whatsapp {
   position: fixed;
   bottom: 28px;
@@ -763,7 +757,7 @@ body::before {
   gap: 16px;
 }
 
-/* TOAST / SUCCESS MODAL */
+/* TOAST FOR SUCCESS MODAL */
 .toast {
   position: fixed;
   bottom: 100px;
