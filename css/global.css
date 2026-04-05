@@ -415,7 +415,6 @@ body::before {
   }
 }
 
-/* FOOTER */
 .footer {
   background: #050505;
   border-top: 1px solid var(--black-border);
