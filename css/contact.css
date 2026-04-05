@@ -160,8 +160,8 @@
 
 .map-pin-card {
   position: absolute;
-  top: 24px;
-  left: 5%;
+  top: 8px;
+  left: 3%;
   background: rgba(8, 8, 8, 0.96);
   border: 1px solid var(--red-dark);
   border-left: 4px solid var(--red);
