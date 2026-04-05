@@ -1,3 +1,12 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TauJamesMarake/mas-auto/main/assets/logo/android-chrome-512x512.png" alt="MAS Auto Logo" width="128">
+  <br><br>
+  <img alt="Stars" src="https://img.shields.io/github/stars/TauJamesMarake/mas-auto?style=social&logo=github">
+  <img alt="Forks" src="https://img.shields.io/github/forks/TauJamesMarake/mas-auto?style=social&logo=github">
+  <img alt="License" src="https://img.shields.io/badge/License-All%20Rights%20Reserved-black?style=flat">
+  <img alt="Tech Stack" src="https://img.shields.io/badge/Tech-HTML%20CSS%20JS%20PHP%20MySQL-%23C8102E?style=flat&logo=html5">
+</p>
+
 # 🚗 MAS Auto — Ride With Confidence
 
 Professional automotive workshop website for MAS Auto, Polokwane, South Africa.
@@ -15,6 +24,38 @@ Professional automotive workshop website for MAS Auto, Polokwane, South Africa.
 | **Stack** | HTML · CSS · Vanilla JS · PHP · MySQL |
 | **Hosting** | HostAfrica (Apache, shared hosting) |
 | **Email** | PHPMailer + Resend SMTP |
+
+---
+
+## 📚 Table of Contents
+- [Overview](#📋-overview)
+- [Quick Start](#🚀-quick-start)
+- [Features](#✨-features)
+- [Project Structure](#📁-project-structure)
+- [Security Measures](#🔒-security-measures)
+- [Deployment](#🚀-deployment)
+- [Design Tokens](#🎨-design-tokens)
+- [Demo](#👀-demo)
+- [License](#📄-license)
+
+## 🚀 Quick Start
+**Local preview:** Just open `index.html` in your browser (static assets work, forms need server).
+
+**Full stack:**
+1. Install XAMPP/WAMP.
+2. Import `api/schema.sql` to MySQL.
+3. Copy `.env.example` → `.env` with your DB/SMTP creds.
+4. `composer install` in root.
+5. Start Apache/MySQL, visit `localhost/index.html`.
+
+## ✨ Features
+- ✅ Responsive mobile-first design.
+- 🔐 Secure API endpoints (rate limiting, honeypot, validation).
+- 🖼️ Filterable gallery + lightbox.
+- ⚡ Smooth JS animations (counters, reveals, nav).
+- 📧 PHPMailer + Resend for reliable emails.
+- 🔍 SEO optimized (sitemap, robots.txt, Open Graph).
+- 📱 PWA ready (manifest, favicons).
 
 ---
 
@@ -142,9 +183,14 @@ git push origin main
 | Heading font | Barlow Condensed |
 | Body font | Exo 2 |
 
+## 👀 Demo
+![MAS Auto Demo](https://raw.githubusercontent.com/TauJamesMarake/mas-auto/main/assets/images/og-image.jpg)
+
+**Live Preview:** [GitHub Pages](https://taujamesmarake.github.io/mas-auto/) *(or your Vercel/Netlify deploy)*
+
 ---
 
 ## 📄 License
 
-All rights reserved. © 2026 MAS Auto  
+All rights reserved. © 2024 MAS Auto  
 Developed by Tau J. Marake
