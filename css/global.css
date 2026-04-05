@@ -72,7 +72,6 @@ select {
   font-family: inherit;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -86,7 +85,6 @@ select {
   border-radius: 3px;
 }
 
-/* Noise Texture Overlay */
 body::before {
   content: '';
   position: fixed;
@@ -237,9 +235,6 @@ body::before {
   display: none;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   BUTTONS
-══════════════════════════════════════════════════════════════ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -309,7 +304,6 @@ body::before {
   border-color: var(--red);
 }
 
-/* SECTION HELPERS */
 .section {
   padding: 100px 5%;
 }
@@ -370,7 +364,6 @@ body::before {
   box-shadow: 0 0 12px var(--red-glow);
 }
 
-/*CARDS */
 .card {
   background: var(--black-card);
   border: 1px solid var(--black-border);
@@ -383,7 +376,6 @@ body::before {
   box-shadow: 0 12px 40px rgba(200, 16, 46, 0.15);
 }
 
-/* FLOATING WHATSAPP */
 .fab-whatsapp {
   position: fixed;
   bottom: 28px;
@@ -571,7 +563,6 @@ body::before {
   color: var(--metal-light);
 }
 
-/* ANIMATIONS */
 .fade-up {
   opacity: 0;
   transform: translateY(40px);
@@ -634,7 +625,6 @@ body::before {
   transition-delay: 0.5s;
 }
 
-/*PAGE HERO HEADER */
 .page-hero {
   height: 280px;
   display: flex;
@@ -697,7 +687,6 @@ body::before {
   color: var(--red);
 }
 
-/*FORMS */
 .form-group {
   margin-bottom: 20px;
 }
@@ -757,7 +746,6 @@ body::before {
   gap: 16px;
 }
 
-/* TOAST FOR SUCCESS MODAL */
 .toast {
   position: fixed;
   bottom: 100px;
@@ -785,7 +773,6 @@ body::before {
   margin-right: 8px;
 }
 
-/*RESPONSIVE */
 @media (max-width: 1024px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;

@@ -1,8 +1,5 @@
 'use strict';
 
-// Utility: Shake invalid field
-// Visually shakes a form field and turns its border red when
-// validation fails, then resets after 600ms.
 function shakeField(id) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -15,19 +12,14 @@ function shakeField(id) {
     }, 600);
 }
 
-// Inject shake keyframe into <head> once on load
 const shakeStyle = document.createElement('style');
 shakeStyle.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }`;
 document.head.appendChild(shakeStyle);
 
 
-// Utility: Toast notification
-// Shows a small floating message at the bottom of the screen.
-// Used to confirm form submissions without reloading the page.
 function showToast(msg) {
     let toast = document.getElementById('mas-toast');
 
-    // Create the toast element if it doesn't exist yet
     if (!toast) {
         toast = document.createElement('div');
         toast.id = 'mas-toast';
@@ -42,13 +34,11 @@ function showToast(msg) {
 
     toast.textContent = msg;
 
-    // Slide up and show
     setTimeout(() => {
         toast.style.opacity = '1';
         toast.style.transform = 'translateX(-50%) translateY(0)';
     }, 10);
 
-    // Slide down and hide after 3.5 seconds
     setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateX(-50%) translateY(40px)';
@@ -56,24 +46,18 @@ function showToast(msg) {
 }
 
 
-// Contact Form
-// Handles the general enquiry form on contact.html.
-// Sends data to /api/contact.php via JSON POST.
 (function () {
     const form = document.getElementById('contactForm');
-    if (!form) return; // Exit if form not on this page
+    if (!form) return;
 
     form.addEventListener('submit', async function (e) {
-        // Stop default HTML form submission (page reload)
         e.preventDefault();
 
-        // Read and trim field values
         const name = document.getElementById('cf-name').value.trim();
         const phone = document.getElementById('cf-phone').value.trim();
         const email = (document.getElementById('cf-email')?.value || '').trim();
         const message = document.getElementById('cf-message').value.trim();
 
-        // Client-side validation, catches empty fields before hitting the server
         if (!name) { shakeField('cf-name'); return; }
         if (!phone) { shakeField('cf-phone'); return; }
         if (!message) { shakeField('cf-message'); return; }
@@ -84,7 +68,6 @@ function showToast(msg) {
         btn.disabled = true;
 
         try {
-            // POST to the PHP contact endpoint as JSON
             const res = await fetch('/api/contact.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -106,14 +89,12 @@ function showToast(msg) {
                 }, 3000);
 
             } else {
-                // Server returned a validation error or DB error
                 showToast(json.message || 'Something went wrong. Please try again.');
                 btn.innerHTML = originalHTML;
                 btn.disabled = false;
             }
 
         } catch (err) {
-            // Network failure, server unreachable
             showToast('Could not send message. Please check your connection.');
             btn.innerHTML = originalHTML;
             btn.disabled = false;
@@ -121,17 +102,11 @@ function showToast(msg) {
     });
 })();
 
-
-// Booking Form
-// Handles the service booking form on contact.html.
-// Saves to MySQL via /api/booking.php, then opens WhatsApp
-// with a pre-filled message as a secondary confirmation channel.
 (
     function () {
         const form = document.getElementById('bookingForm');
         if (!form) return; // Exit if form not on this page
 
-        // Set minimum selectable date to today so past dates can't be chosen
         const dateInput = document.getElementById('bk-date');
         if (dateInput) {
             dateInput.min = new Date().toISOString().split('T')[0];
@@ -140,7 +115,6 @@ function showToast(msg) {
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            // Read all field values
             const name = document.getElementById('bk-name').value.trim();
             const phone = document.getElementById('bk-phone').value.trim();
             const vehicle = document.getElementById('bk-vehicle').value.trim();
@@ -150,7 +124,6 @@ function showToast(msg) {
             const notes = document.getElementById('bk-notes').value.trim();
             const email = (document.getElementById('bk-email')?.value || '').trim();
 
-            // Client-side validation
             if (!name) { shakeField('bk-name'); return; }
             if (!phone) { shakeField('bk-phone'); return; }
             if (!vehicle) { shakeField('bk-vehicle'); return; }
@@ -161,13 +134,10 @@ function showToast(msg) {
             btn.textContent = 'Processing…';
             btn.disabled = true;
 
-            // Build WhatsApp message, always sent regardless of API result
-            // This is the primary communication channel for MAS Auto
             const waMsg = buildWhatsAppMessage({ name, phone, vehicle, service, date, time, notes });
             const waUrl = `https://wa.me/27607560744?text=${encodeURIComponent(waMsg)}`;
 
             try {
-                // POST booking to PHP backend → MySQL
                 const res = await fetch('/api/booking.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -177,7 +147,6 @@ function showToast(msg) {
                 const json = await res.json();
 
                 if (res.ok && json.success) {
-                    // Booking saved: show toast, open WhatsApp
                     showToast('Booking saved! Redirecting to WhatsApp…');
                     form.reset();
 
@@ -188,8 +157,6 @@ function showToast(msg) {
                     }, 1500);
 
                 } else {
-                    // API returned an error — still open WhatsApp as fallback
-                    // so the customer doesn't lose their booking
                     showToast('Redirecting to WhatsApp to complete your booking…');
                     setTimeout(() => {
                         window.open(waUrl, '_blank');
@@ -199,9 +166,6 @@ function showToast(msg) {
                 }
 
             } catch (err) {
-                // Network failure, fall back to WhatsApp silently
-                // Customer still gets through to MAS Auto
-                showToast('Redirecting to WhatsApp…');
                 setTimeout(() => {
                     window.open(waUrl, '_blank');
                     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Submit Booking Request';
@@ -210,15 +174,6 @@ function showToast(msg) {
             }
         });
 
-
-        /**
-         * buildWhatsAppMessage()
-         * Constructs the pre-filled WhatsApp message using booking data.
-         * This message opens in WhatsApp Web / app ready to send to MAS Auto.
-         *
-         * @param {Object} d  Booking fields
-         * @returns {string}  Formatted message string
-         */
         function buildWhatsAppMessage(d) {
             return `*MAS AUTO SERVICE BOOKING*\n\n` +
                 `*Name:* ${d.name}\n` +

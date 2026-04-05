@@ -1,10 +1,5 @@
-/* ============================================================
-   MAS AUTO – GALLERY.JS
-   Filter + Lightbox
-   ============================================================ */
 'use strict';
 
-// ── Filter ──────────────────────────────────────────────────
 (function () {
   const btns = document.querySelectorAll('.filter-btn');
   const items = document.querySelectorAll('.gallery-item');
@@ -25,7 +20,6 @@
   });
 })();
 
-// ── Lightbox ─────────────────────────────────────────────────
 (function () {
   const lightbox   = document.getElementById('lightbox');
   const backdrop   = document.getElementById('lightboxBackdrop');

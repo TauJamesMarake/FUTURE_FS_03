@@ -2,9 +2,6 @@
 /**
  * mailer.php — Secure Email via PHPMailer + Resend SMTP
  * ─────────────────────────────────────────────────────────────
- * All credentials (API key, email addresses) are loaded from
- * the .env file above the web root — never hardcoded here.
- *
  * phpdotenv must already be loaded before this file is included
  * (db.php loads it first; if using mailer standalone, load it here).
  */

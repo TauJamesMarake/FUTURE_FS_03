@@ -121,12 +121,11 @@
   color: var(--white);
 }
 
-/* Hide animation for filtered out items */
+
 .gallery-item.hidden {
   display: none;
 }
 
-/* LIGHTBOX */
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
@@ -234,7 +233,6 @@
   padding: 8px 20px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 900px) {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);

@@ -1,6 +1,5 @@
 'use strict';
 
-// Navbar Scroll Behaviour
 (function () {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
@@ -17,7 +16,6 @@
   updateNav();
 })();
 
-// Mobile Menu Toggle
 (function () {
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobileNav');
@@ -38,13 +36,11 @@
     }
   });
 
-  // close on link click
   mobileNav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => mobileNav.classList.remove('open'));
   });
 })();
 
-// Scroll Reveal (Intersection Observer)
 (function () {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -60,7 +56,6 @@
   });
 })();
 
-// Toast Notification
 window.showToast = function (message, duration = 4000) {
   let toast = document.getElementById('globalToast');
   if (!toast) {
@@ -74,7 +69,6 @@ window.showToast = function (message, duration = 4000) {
   setTimeout(() => toast.classList.remove('show'), duration);
 };
 
-// Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     const target = document.querySelector(this.getAttribute('href'));
@@ -87,7 +81,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Counter animation
 window.animateCounter = function (el, target, duration = 1800) {
   let start = 0;
   const step = target / (duration / 16);
@@ -98,7 +91,6 @@ window.animateCounter = function (el, target, duration = 1800) {
   }, 16);
 };
 
-// Number counters on scroll
 (function () {
   const counters = document.querySelectorAll('[data-counter]');
   if (!counters.length) return;

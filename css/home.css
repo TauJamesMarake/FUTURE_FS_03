@@ -147,50 +147,6 @@
   margin-bottom: 56px;
 }
 
-/* .hero-stats {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  background: rgba(14, 0, 0, 0.7);
-  border: 1px solid rgba(200, 16, 46, 0.2);
-  backdrop-filter: blur(12px);
-  padding: 0;
-  margin-bottom: 100px;
-  max-width: fit-content;
-  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
-}
-
-.hero-stat {
-  padding: 18px 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.hero-stat-num {
-  font-family: var(--font-head);
-  font-weight: 900;
-  font-size: 2rem;
-  color: var(--red);
-  line-height: 1;
-  text-shadow: 0 0 20px rgba(200, 16, 46, 0.5);
-}
-
-.hero-stat-label {
-  font-family: var(--font-head);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--silver);
-  margin-top: 4px;
-  white-space: nowrap;
-}
-
-.hero-stat-div {
-  width: 1px;
-  height: 40px;
-  background: rgba(200, 16, 46, 0.3);
-} */
 
 .hero-scroll {
   position: absolute;
@@ -229,7 +185,6 @@
   color: var(--silver);
 }
 
-/* MARQUEE  */
 .marquee-strip {
   background: var(--red);
   overflow: hidden;
@@ -270,7 +225,6 @@
   }
 }
 
-/* ── ABOUT SNAP ──────────────────────────────────────────────── */
 .about-snap {
   background: var(--black-mid);
 }
@@ -293,7 +247,7 @@
   clip-path: polygon(0 0, 90% 0, 100% 8%, 100% 100%, 10% 100%, 0 92%);
 }
 
-/* .about-snap-badge {
+.about-snap-badge {
   position: absolute;
   bottom: -20px;
   right: -20px;
@@ -323,7 +277,14 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
-} */
+}
+
+.why-check {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
 
 .about-snap-features {
   margin: 28px 0 32px;
@@ -362,7 +323,6 @@
   margin: 0;
 }
 
-/* ── SERVICES PREVIEW ────────────────────────────────────────── */
 .services-preview {
   background: var(--black);
 }
@@ -444,7 +404,6 @@
   margin-bottom: 20px;
 }
 
-/* BRANDS */
 .brands-section {
   background: var(--black-mid);
   border-top: 1px solid var(--black-border);
@@ -504,7 +463,6 @@
   color: var(--metal-light);
 }
 
-/* ── GALLERY PREVIEW ──────────────────────────────────────────── */
 .gallery-preview {
   background: var(--black);
 }
@@ -576,7 +534,6 @@
   color: var(--white);
 }
 
-/* ── CTA BANNER ──────────────────────────────────────────────── */
 .cta-banner {
   position: relative;
   padding: 100px 5%;
@@ -632,7 +589,6 @@
   flex-wrap: wrap;
 }
 
-/* ── RESPONSIVE ──────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);

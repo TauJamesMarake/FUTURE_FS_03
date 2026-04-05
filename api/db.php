@@ -15,7 +15,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 
 use Dotenv\Dotenv;
 
-// Point phpdotenv at the directory containing .env (above public_html)
+// Point phpdotenv at the directory containing .env
 $dotenv = Dotenv::createImmutable(__DIR__ . '/../../');
 $dotenv->load();
 

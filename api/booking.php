@@ -12,14 +12,14 @@
  *   7. Credentials loaded from .env — never hardcoded
  */
 
-// ── Load environment ──────────────────────────────────────────
+// Load environment
 require_once __DIR__ . '/../../vendor/autoload.php';
 use Dotenv\Dotenv;
 $dotenv = Dotenv::createImmutable(__DIR__ . '/../../');
 $dotenv->load();
 $dotenv->required(['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS', 'SITE_URL'])->notEmpty();
 
-// ── CORS — locked to your domain only ────────────────────────
+// CORS — locked to your domain only
 // Wildcard (*) allows any website to call your API.
 // This locks it to masauto.co.za only.
 $allowed_origin = rtrim($_ENV['SITE_URL'], '/'); // e.g. https://masauto.co.za
@@ -53,13 +53,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// ── Load dependencies ─────────────────────────────────────────
+// Load dependencies
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
 
-// ── Rate limiting ─────────────────────────────────────────────
+// Rate limiting
 // Limits each IP address to 5 booking submissions per hour.
-// Stored in MySQL — no Redis or extra services required.
+// Stored in MySQL - no Redis or extra services required.
 // Protects against bots flooding the form.
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 $db = get_db();
@@ -84,7 +84,7 @@ if ($rate_result['attempts'] >= 5) {
     exit;
 }
 
-// ── Parse JSON body ───────────────────────────────────────────
+// Parse JSON body
 $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);
 
@@ -94,7 +94,7 @@ if (!$data || !is_array($data)) {
     exit;
 }
 
-// ── Honeypot check ────────────────────────────────────────────
+// Honeypot check
 // Bots typically fill every field they find.
 // The frontend form has a hidden field called 'website' that
 // real users never see or fill. If it has a value, it's a bot.
@@ -105,7 +105,7 @@ if (!empty($data['website'])) {
     exit;
 }
 
-// ── Sanitise fields ───────────────────────────────────────────
+// Sanitise fields
 function clean(string $val): string {
     return htmlspecialchars(trim($val), ENT_QUOTES, 'UTF-8');
 }
@@ -119,7 +119,7 @@ $time    = clean($data['time']    ?? '');
 $notes   = clean($data['notes']   ?? '');
 $email   = clean($data['email']   ?? '');
 
-// ── Whitelist: allowed service values ─────────────────────────
+// Whitelist: allowed service values
 // Prevents someone from injecting arbitrary strings into the service field.
 $allowed_services = [
     'Engine Service & Maintenance',
@@ -131,7 +131,7 @@ $allowed_services = [
     'General Service / Other',
 ];
 
-// ── Validation ────────────────────────────────────────────────
+// Validation
 $errors = [];
 
 if (empty($name))                              $errors[] = 'Name is required.';
@@ -165,8 +165,8 @@ if (!empty($errors)) {
     exit;
 }
 
-// ── Insert into MySQL ─────────────────────────────────────────
-// ip_address stored for rate limiting only — not shown to customers.
+// Insert into MySQL
+// ip_address stored for rate limiting only - not shown to customers.
 $stmt = $db->prepare("
     INSERT INTO bookings
         (name, phone, email, vehicle, service, preferred_date, preferred_time, notes, ip_address, status, created_at)
@@ -194,12 +194,12 @@ if (!$stmt->execute()) {
 $booking_id = $stmt->insert_id;
 $stmt->close();
 
-// ── Send emails ───────────────────────────────────────────────
+// Send emails
 $booking_data = compact('name', 'phone', 'email', 'vehicle', 'service', 'date', 'time', 'notes');
 send_booking_notification($booking_data, $booking_id);
 send_booking_confirmation($booking_data);
 
-// ── Success ───────────────────────────────────────────────────
+// Success
 http_response_code(201);
 echo json_encode([
     'success'    => true,

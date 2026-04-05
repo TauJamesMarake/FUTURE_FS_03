@@ -4,7 +4,7 @@
 -- Run ONCE on first setup. Safe to re-run (IF NOT EXISTS).
 
 
--- ── Bookings Table 
+-- Bookings Table 
 CREATE TABLE IF NOT EXISTS bookings (
     id             INT UNSIGNED    NOT NULL AUTO_INCREMENT,
     name           VARCHAR(120)    NOT NULL,
@@ -27,7 +27,7 @@ CREATE INDEX IF NOT EXISTS idx_bookings_date       ON bookings (preferred_date);
 CREATE INDEX IF NOT EXISTS idx_bookings_ip_time    ON bookings (ip_address, created_at); -- For rate limiting query
 
 
--- ── Contact Messages Table
+-- Contact Messages Table
 CREATE TABLE IF NOT EXISTS contact_messages (
     id          INT UNSIGNED    NOT NULL AUTO_INCREMENT,
     name        VARCHAR(120)    NOT NULL,

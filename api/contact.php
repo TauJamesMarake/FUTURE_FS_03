@@ -1,8 +1,5 @@
 <?php
-/**
- * contact.php — Secure Contact Form Endpoint
- * 
- * Security measures applied:
+/** Security measures applied:
  *   1. CORS locked to your domain only
  *   2. Rate limiting — 10 messages per IP per hour
  *   3. Honeypot field — catches bots
@@ -13,14 +10,14 @@
  *   8. Credentials from .env
  */
 
-// ── Load environment 
+// Load environment 
 require_once __DIR__ . '/../../vendor/autoload.php';
 use Dotenv\Dotenv;
 $dotenv = Dotenv::createImmutable(__DIR__ . '/../../');
 $dotenv->load();
 $dotenv->required(['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS', 'SITE_URL'])->notEmpty();
 
-// ── CORS
+// CORS
 $allowed_origin = rtrim($_ENV['SITE_URL'], '/');
 header("Access-Control-Allow-Origin: {$allowed_origin}");
 header('Content-Type: application/json');
@@ -33,11 +30,11 @@ header('Referrer-Policy: strict-origin');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST')    { http_response_code(405); echo json_encode(['success' => false, 'message' => 'Method not allowed.']); exit; }
 
-// ── Dependencies
+// Dependencies
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
 
-// ── Rate limiting — 10 messages per IP per hour
+// Rate limiting — 10 messages per IP per hour
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 $db = get_db();
 
@@ -56,7 +53,7 @@ if ($rate_result['attempts'] >= 10) {
     exit;
 }
 
-// ── Parse JSON 
+// Parse JSON 
 $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);
 
@@ -66,14 +63,14 @@ if (!$data || !is_array($data)) {
     exit;
 }
 
-// ── Honeypot
+// Honeypot
 if (!empty($data['website'])) {
     http_response_code(200);
     echo json_encode(['success' => true, 'message' => 'Message sent.']);
     exit;
 }
 
-// ── Sanitise 
+// Sanitise 
 function clean(string $val): string {
     return htmlspecialchars(trim($val), ENT_QUOTES, 'UTF-8');
 }
@@ -83,7 +80,7 @@ $phone   = clean($data['phone']   ?? '');
 $email   = clean($data['email']   ?? '');
 $message = clean($data['message'] ?? '');
 
-// ── Spam keyword filter
+// Spam keyword filter
 // Blocks common spam phrases before they hit the database.
 $spam_keywords = ['casino', 'viagra', 'crypto', 'bitcoin', 'loan offer', 'click here', 'buy now', 'free money', 'make money fast'];
 $message_lower = strtolower($message);
@@ -102,7 +99,7 @@ if (preg_match_all('/https?:\/\//', $message) > 2) {
     exit;
 }
 
-// ── Validation
+// Validation
 $errors = [];
 if (empty($name))                                    $errors[] = 'Name is required.';
 if (strlen($name) > 120)                             $errors[] = 'Name is too long.';
@@ -119,7 +116,7 @@ if (!empty($errors)) {
     exit;
 }
 
-// ── Insert into MySQL
+// Insert into MySQL
 $stmt = $db->prepare("
     INSERT INTO contact_messages (name, phone, email, message, ip_address, created_at)
     VALUES (?, ?, ?, ?, ?, NOW())
@@ -145,10 +142,10 @@ if (!$stmt->execute()) {
 $message_id = $stmt->insert_id;
 $stmt->close();
 
-// ── Notify staff
+// Notify staff
 $contact_data = compact('name', 'phone', 'email', 'message');
 send_contact_notification($contact_data, $message_id);
 
-// ── Success
+// Success
 http_response_code(201);
 echo json_encode(['success' => true, 'message' => "Message received! We'll be in touch shortly."]);
